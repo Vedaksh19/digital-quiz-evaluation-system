@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<div class="page-header"><h1>📋 Quizzes</h1><button class="btn btn-primary" onclick="document.getElementById('addModal').classList.add('active')">+ Create Quiz</button><p>Manage all quizzes in the system.</p></div>
+<div class="glass-card"><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Title</th><th>Marks</th><th>Duration</th><th>Created By</th><th>Questions</th><th>Attempts</th><th>Actions</th></tr></thead><tbody>
+<% if(quizzes.length){quizzes.forEach(q=>{ %><tr><td><%= q.quiz_id %></td><td><%= q.title %></td><td><span class="badge badge-purple"><%= q.total_marks %></span></td>
+<td><%= q.duration %> min</td><td><%= q.admin_name||'—' %></td><td><span class="badge badge-blue"><%= q.q_count %></span></td>
+<td><span class="badge badge-teal"><%= q.attempt_count %></span></td>
+<td><form class="delete-form" action="/quizzes/delete/<%= q.quiz_id %>" method="POST" onsubmit="return confirm('Delete this quiz?')"><button class="btn btn-danger btn-sm">🗑️</button></form></td></tr>
+<% })}else{ %><tr><td colspan="8"><div class="empty-state"><p>No quizzes created yet</p></div></td></tr><% } %>
+</tbody></table></div></div>
+<div class="modal-overlay" id="addModal"><div class="modal"><h2>Create Quiz <button class="modal-close" onclick="document.getElementById('addModal').classList.remove('active')">&times;</button></h2>
+<form action="/quizzes" method="POST"><div class="form-grid">
+<div class="form-group"><label>Title *</label><input name="title" required placeholder="e.g. DBMS Quiz 1"></div>
+<div class="form-group"><label>Total Marks *</label><input name="total_marks" type="number" required value="20"></div>
+<div class="form-group"><label>Duration (min)</label><input name="duration" type="number" value="30"></div>
+<div class="form-group"><label>Admin</label><select name="admin_id"><option value="">Select</option><% admins.forEach(a=>{ %><option value="<%= a.admin_id %>"><%= a.name %></option><% }) %></select></div>
+</div><div class="form-actions"><button class="btn btn-primary">Create Quiz</button></div></form></div></div>
+<%- include('partials/footer') %>

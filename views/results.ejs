@@ -1,0 +1,12 @@
+<%- include('partials/header') %>
+<div class="page-header"><h1>🏆 Results</h1><p>Quiz evaluation results and performance tracking.</p></div>
+<div class="glass-card"><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Student</th><th>Department</th><th>Quiz</th><th>Score</th><th>Percentage</th><th>Status</th><th>Date</th></tr></thead><tbody>
+<% if(results.length){results.forEach(r=>{ var pct=r.total>0?Math.round(r.score/r.total*100):0; %><tr>
+<td><%= r.result_id %></td><td><%= r.student_name %></td><td><span class="badge badge-blue"><%= r.department %></span></td>
+<td><%= r.quiz_title %></td><td><strong><%= r.score %>/<%= r.total %></strong></td>
+<td><span class="badge <%= pct>=80?'badge-green':pct>=50?'badge-orange':'badge-red' %>"><%= pct %>%</span></td>
+<td><span class="badge <%= r.status==='Pass'?'badge-green':'badge-red' %>"><%= r.status %></span></td>
+<td><%= r.attempt_date ? new Date(r.attempt_date).toLocaleDateString() : '—' %></td></tr>
+<% })}else{ %><tr><td colspan="8"><div class="empty-state"><p>No results yet</p></div></td></tr><% } %>
+</tbody></table></div></div>
+<%- include('partials/footer') %>

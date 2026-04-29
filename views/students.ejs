@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<div class="page-header"><h1>🎓 Students</h1><button class="btn btn-primary" onclick="document.getElementById('addModal').classList.add('active')">+ Add Student</button><p>Manage registered students.</p></div>
+<div class="glass-card"><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Department</th><th>Attempts</th><th>Avg Score</th><th>Actions</th></tr></thead><tbody>
+<% if(students.length){students.forEach(s=>{ %><tr><td><%= s.student_id %></td><td><%= s.name %></td><td><%= s.email||'—' %></td><td><%= s.phone||'—' %></td>
+<td><span class="badge badge-blue"><%= s.department||'—' %></span></td>
+<td><span class="badge badge-purple"><%= s.attempt_count %></span></td><td><%= s.avg_score %></td>
+<td><form class="delete-form" action="/students/delete/<%= s.student_id %>" method="POST" onsubmit="return confirm('Delete?')"><button class="btn btn-danger btn-sm">🗑️</button></form></td></tr>
+<% })}else{ %><tr><td colspan="8"><div class="empty-state"><p>No students registered</p></div></td></tr><% } %>
+</tbody></table></div></div>
+<div class="modal-overlay" id="addModal"><div class="modal"><h2>Add Student <button class="modal-close" onclick="document.getElementById('addModal').classList.remove('active')">&times;</button></h2>
+<form action="/students" method="POST"><div class="form-grid">
+<div class="form-group"><label>Name *</label><input name="name" required placeholder="Student name"></div>
+<div class="form-group"><label>Email</label><input name="email" type="email" placeholder="email@example.com"></div>
+<div class="form-group"><label>Phone</label><input name="phone" placeholder="Phone number"></div>
+<div class="form-group"><label>Department *</label><input name="department" required placeholder="e.g. CSE-DS"></div>
+</div><div class="form-actions"><button class="btn btn-primary">Add Student</button></div></form></div></div>
+<%- include('partials/footer') %>

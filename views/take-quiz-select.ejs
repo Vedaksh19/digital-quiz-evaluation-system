@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<div class="page-header"><h1>✏️ Take a Quiz</h1><p>Select a quiz and student to begin the assessment.</p></div>
+<div class="glass-card"><h2>🚀 Start Quiz</h2>
+<form id="startForm"><div class="form-grid">
+<div class="form-group"><label>Select Quiz *</label><select id="quizSelect" required><option value="">Choose quiz...</option>
+<% quizzes.forEach(q=>{ %><option value="<%= q.quiz_id %>"><%= q.title %> (<%= q.total_marks %> marks, <%= q.duration %> min)</option><% }) %></select></div>
+<div class="form-group"><label>Select Student *</label><select id="studentSelect" required><option value="">Choose student...</option>
+<% students.forEach(s=>{ %><option value="<%= s.student_id %>"><%= s.name %></option><% }) %></select></div>
+</div><div class="form-actions"><button type="button" class="btn btn-primary" onclick="startQuiz()">▶️ Start Quiz</button></div></form></div>
+<div class="glass-card"><h2>📋 Available Quizzes</h2><div class="table-wrapper"><table><thead><tr><th>Quiz</th><th>Total Marks</th><th>Duration</th></tr></thead><tbody>
+<% quizzes.forEach(q=>{ %><tr><td><%= q.title %></td><td><span class="badge badge-purple"><%= q.total_marks %></span></td><td><%= q.duration %> min</td></tr><% }) %>
+<% if(!quizzes.length){ %><tr><td colspan="3"><div class="empty-state"><p>No quizzes available</p></div></td></tr><% } %>
+</tbody></table></div></div>
+<script>function startQuiz(){var q=document.getElementById('quizSelect').value,s=document.getElementById('studentSelect').value;if(!q||!s)return alert('Please select both quiz and student.');window.location.href='/take-quiz/'+q+'/'+s;}</script>
+<%- include('partials/footer') %>

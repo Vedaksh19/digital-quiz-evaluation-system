@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<div class="page-header"><h1>✏️ <%= quiz.title %></h1><p>Student: <strong><%= student.name %></strong> | Total Marks: <strong><%= quiz.total_marks %></strong> | Duration: <strong><%= quiz.duration %> min</strong></p></div>
+<form action="/submit-quiz" method="POST">
+<input type="hidden" name="student_id" value="<%= student.student_id %>">
+<input type="hidden" name="quiz_id" value="<%= quiz.quiz_id %>">
+<% questions.forEach((q,i)=>{ %>
+<div class="quiz-question">
+  <h3><span class="q-num">Q<%= i+1 %>.</span> <%= q.question_text %> <span class="badge badge-purple" style="float:right"><%= q.marks %> mark<%= q.marks>1?'s':'' %></span></h3>
+  <% q.options.forEach(o=>{ %>
+  <div class="quiz-option"><input type="radio" name="q_<%= q.question_id %>" value="<%= o.option_id %>" id="opt_<%= o.option_id %>"><label for="opt_<%= o.option_id %>"><%= o.option_text %></label></div>
+  <% }) %>
+</div>
+<% }) %>
+<% if(!questions.length){ %><div class="glass-card"><div class="empty-state"><span class="icon">❓</span><p>No questions in this quiz yet.</p></div></div><% } %>
+<% if(questions.length){ %><div style="text-align:center;margin:2rem 0"><button type="submit" class="btn btn-primary" style="padding:14px 40px;font-size:1rem" onclick="return confirm('Submit your answers?')">📤 Submit Quiz</button></div><% } %>
+</form>
+<%- include('partials/footer') %>

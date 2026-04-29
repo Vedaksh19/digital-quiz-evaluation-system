@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="Digital Quiz Evaluation System - DBMS Mini Project">
+<title>Digital Quiz Evaluation System</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<nav class="navbar">
+  <a href="/" class="nav-brand"><span class="icon">📝</span><span>DQES</span></a>
+  <div class="nav-links">
+    <a href="/" class="<%= page==='dashboard'?'active':'' %>">📊 Dashboard</a>
+    <a href="/quizzes" class="<%= page==='quizzes'?'active':'' %>">📋 Quizzes</a>
+    <a href="/questions" class="<%= page==='questions'?'active':'' %>">❓ Questions</a>
+    <a href="/students" class="<%= page==='students'?'active':'' %>">🎓 Students</a>
+    <a href="/take-quiz" class="<%= page==='take-quiz'?'active':'' %>">✏️ Take Quiz</a>
+    <a href="/results" class="<%= page==='results'?'active':'' %>">🏆 Results</a>
+    <a href="/users" class="<%= page==='users'?'active':'' %>">👤 Users</a>
+  </div>
+  <% if (typeof user !== 'undefined' && user) { %>
+    <div class="nav-user-area">
+      <span class="nav-user-badge"><%= user.user_type==='admin'?'🛡️':'🎓' %> <%= user.full_name %></span>
+      <a href="/logout" class="nav-auth nav-logout">Logout</a>
+    </div>
+  <% } else { %>
+    <a href="/login" class="nav-auth <%= page==='login'||page==='signup'?'active':'' %>">🔐 Login / Sign Up</a>
+  <% } %>
+</nav>
+<div class="main-content">
+<% if (success) { %><div class="alert alert-success">✅ <%- success %></div><% } %>
+<% if (error) { %><div class="alert alert-error">❌ <%- error %></div><% } %>

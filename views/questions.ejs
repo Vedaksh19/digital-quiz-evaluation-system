@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<div class="page-header"><h1>❓ Questions</h1><button class="btn btn-primary" onclick="document.getElementById('addModal').classList.add('active')">+ Add Question</button>
+<p>Manage questions and answer options.</p></div>
+<div class="glass-card" style="margin-bottom:1.5rem"><form method="GET" action="/questions" style="display:flex;gap:10px;align-items:center">
+<select name="quiz_id" style="padding:8px 14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:6px;color:#f1f5f9;font-family:'Inter',sans-serif;font-size:.85rem">
+<option value="">All Quizzes</option><% quizzes.forEach(q=>{ %><option value="<%= q.quiz_id %>" <%= selectedQuiz==q.quiz_id?'selected':'' %>><%= q.title %></option><% }) %></select>
+<button class="btn btn-secondary btn-sm">Filter</button></form></div>
+<% questions.forEach((q,i)=>{ %>
+<div class="glass-card"><h2><span style="color:#8b5cf6">Q<%= i+1 %>.</span> <%= q.question_text %> <span class="badge badge-blue" style="margin-left:auto"><%= q.quiz_title %></span></h2>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-bottom:1rem">
+<% q.options.forEach(o=>{ %><div style="padding:8px 14px;border:1px solid <%= o.option_id===q.correct_option_id?'rgba(16,185,129,.4)':'rgba(255,255,255,.07)' %>;border-radius:6px;background:<%= o.option_id===q.correct_option_id?'rgba(16,185,129,.1)':'transparent' %>;color:<%= o.option_id===q.correct_option_id?'#6ee7b7':'#94a3b8' %>;font-size:.85rem">
+<%= o.option_id===q.correct_option_id?'✅':'⬜' %> <%= o.option_text %></div><% }) %>
+</div><div style="display:flex;justify-content:space-between;align-items:center"><span class="badge badge-purple"><%= q.marks %> mark<%= q.marks>1?'s':'' %></span>
+<form class="delete-form" action="/questions/delete/<%= q.question_id %>" method="POST" onsubmit="return confirm('Delete?')"><button class="btn btn-danger btn-sm">🗑️ Delete</button></form></div></div>
+<% }) %>
+<% if(!questions.length){ %><div class="glass-card"><div class="empty-state"><span class="icon">❓</span><p>No questions found</p></div></div><% } %>
+<div class="modal-overlay" id="addModal"><div class="modal"><h2>Add Question <button class="modal-close" onclick="document.getElementById('addModal').classList.remove('active')">&times;</button></h2>
+<form action="/questions" method="POST">
+<div class="form-group" style="margin-bottom:1rem"><label>Quiz *</label><select name="quiz_id" required><option value="">Select quiz</option><% quizzes.forEach(q=>{ %><option value="<%= q.quiz_id %>" <%= selectedQuiz==q.quiz_id?'selected':'' %>><%= q.title %></option><% }) %></select></div>
+<div class="form-group" style="margin-bottom:1rem"><label>Question *</label><textarea name="question_text" required rows="2" placeholder="Enter question text" style="width:100%"></textarea></div>
+<div class="form-group" style="margin-bottom:1rem"><label>Marks</label><input name="marks" type="number" value="1" min="1"></div>
+<div class="form-grid"><div class="form-group"><label>Option 1 *</label><input name="option1" required placeholder="Option A"></div>
+<div class="form-group"><label>Option 2 *</label><input name="option2" required placeholder="Option B"></div>
+<div class="form-group"><label>Option 3</label><input name="option3" placeholder="Option C"></div>
+<div class="form-group"><label>Option 4</label><input name="option4" placeholder="Option D"></div></div>
+<div class="form-group" style="margin-bottom:1rem"><label>Correct Option # (1-4)</label><select name="correct_option" required><option value="1">Option 1</option><option value="2">Option 2</option><option value="3">Option 3</option><option value="4">Option 4</option></select></div>
+<div class="form-actions"><button class="btn btn-primary">Add Question</button></div></form></div></div>
+<%- include('partials/footer') %>

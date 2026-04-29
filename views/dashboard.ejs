@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+<div class="hero">
+  <h1>Digital Quiz Evaluation System</h1>
+  <p>Automated quiz management, evaluation, and performance analytics for modern education.</p>
+</div>
+<div class="stats-grid">
+  <div class="stat-card"><span class="stat-icon">🎓</span><div class="stat-value"><%= stats.students %></div><div class="stat-label">Students</div></div>
+  <div class="stat-card"><span class="stat-icon">🛡️</span><div class="stat-value"><%= stats.admins %></div><div class="stat-label">Admins</div></div>
+  <div class="stat-card"><span class="stat-icon">📋</span><div class="stat-value"><%= stats.quizzes %></div><div class="stat-label">Quizzes</div></div>
+  <div class="stat-card"><span class="stat-icon">❓</span><div class="stat-value"><%= stats.questions %></div><div class="stat-label">Questions</div></div>
+  <div class="stat-card"><span class="stat-icon">✏️</span><div class="stat-value"><%= stats.attempts %></div><div class="stat-label">Attempts</div></div>
+  <div class="stat-card"><span class="stat-icon">📈</span><div class="stat-value"><%= stats.avgScore %></div><div class="stat-label">Avg Score</div></div>
+  <div class="stat-card"><span class="stat-icon">🏆</span><div class="stat-value"><%= stats.maxScore %></div><div class="stat-label">Highest Score</div></div>
+  <div class="stat-card"><span class="stat-icon">✅</span><div class="stat-value"><%= stats.passed %></div><div class="stat-label">Passed</div></div>
+</div>
+<div class="two-col">
+  <div class="glass-card"><h2>📊 Recent Results</h2>
+    <div class="table-wrapper"><table><thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Status</th></tr></thead><tbody>
+    <% if(recent.length){recent.forEach(r=>{ %><tr><td><%= r.name %></td><td><%= r.title %></td><td><%= r.score %>/<%= r.total %></td>
+    <td><span class="badge <%= r.status==='Pass'?'badge-green':'badge-red' %>"><%= r.status %></span></td></tr><% })}else{ %><tr><td colspan="4"><div class="empty-state"><p>No results yet</p></div></td></tr><% } %>
+    </tbody></table></div></div>
+  <div class="glass-card"><h2>📋 Quiz Statistics</h2>
+    <div class="table-wrapper"><table><thead><tr><th>Quiz</th><th>Attempts</th><th>Avg Score</th></tr></thead><tbody>
+    <% if(topQuizzes.length){topQuizzes.forEach(q=>{ %><tr><td><%= q.title %></td><td><span class="badge badge-purple"><%= q.attempts %></span></td><td><%= q.avg_score||0 %></td></tr><% })}else{ %>
+    <tr><td colspan="3"><div class="empty-state"><p>No quizzes yet</p></div></td></tr><% } %>
+    </tbody></table></div></div>
+</div>
+<%- include('partials/footer') %>

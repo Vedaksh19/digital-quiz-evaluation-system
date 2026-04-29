@@ -1,0 +1,23 @@
+<%- include('partials/header') %>
+<div class="page-header"><h1>👤 User Dashboard</h1><p>Overview of all registered users — Students, Admins, and Login accounts.</p></div>
+<div class="stats-grid">
+  <div class="stat-card"><span class="stat-icon">🎓</span><div class="stat-value"><%= students.length %></div><div class="stat-label">Students</div></div>
+  <div class="stat-card"><span class="stat-icon">🛡️</span><div class="stat-value"><%= admins.length %></div><div class="stat-label">Admins</div></div>
+  <div class="stat-card"><span class="stat-icon">🔐</span><div class="stat-value"><%= logins.length %></div><div class="stat-label">Login Accounts</div></div>
+  <div class="stat-card"><span class="stat-icon">👥</span><div class="stat-value"><%= students.length+admins.length %></div><div class="stat-label">Total Users</div></div>
+</div>
+<div class="glass-card"><h2>🎓 Students & Performance</h2><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Department</th><th>Attempts</th><th>Avg Score</th></tr></thead><tbody>
+<% if(students.length){students.forEach(s=>{ %><tr><td><%= s.student_id %></td><td><%= s.name %></td><td><%= s.email||'—' %></td>
+<td><span class="badge badge-blue"><%= s.department %></span></td><td><span class="badge badge-purple"><%= s.attempt_count %> quizzes</span></td>
+<td><%= s.avg_score %></td></tr><% })}else{ %><tr><td colspan="6"><div class="empty-state"><p>No students</p></div></td></tr><% } %>
+</tbody></table></div></div>
+<div class="glass-card"><h2>🛡️ Admins / Instructors</h2><div class="table-wrapper"><table><thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr></thead><tbody>
+<% if(admins.length){admins.forEach(a=>{ %><tr><td><%= a.admin_id %></td><td><%= a.name %></td><td><%= a.email||'—' %></td>
+<td><span class="badge badge-orange"><%= a.role %></span></td></tr><% })}else{ %><tr><td colspan="4"><div class="empty-state"><p>No admins</p></div></td></tr><% } %>
+</tbody></table></div></div>
+<div class="glass-card"><h2>🔐 Login Accounts</h2><div class="table-wrapper"><table><thead><tr><th>Username</th><th>Full Name</th><th>Email</th><th>Type</th><th>Created</th></tr></thead><tbody>
+<% if(logins.length){logins.forEach(l=>{ %><tr><td><%= l.username %></td><td><%= l.full_name %></td><td><%= l.email||'—' %></td>
+<td><span class="badge <%= l.user_type==='admin'?'badge-orange':'badge-green' %>"><%= l.user_type %></span></td>
+<td><%= new Date(l.created_at).toLocaleDateString() %></td></tr><% })}else{ %><tr><td colspan="5"><div class="empty-state"><p>No accounts</p></div></td></tr><% } %>
+</tbody></table></div></div>
+<%- include('partials/footer') %>
